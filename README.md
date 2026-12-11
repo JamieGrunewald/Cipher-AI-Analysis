@@ -31,12 +31,12 @@ The cipher analysis module originated as a live demo for the CypherCon 9 talk **
 ```
 cipher-ai-analysis/
 ├── cipher_analysis/
-│   ├── cyphercon_demo.py                           # Live demo: break a Vigenère-encrypted WarGames quote
-│   ├── words.txt                                   # English word list for plaintext scoring
-│   ├── sample_output.txt                           # Reference output from a clean run
-│   ├── BreakingCiphers_CypherCon9.pdf              # CypherCon 9 slide deck (as presented)
-│   └── BreakingCiphers_CypherCon9_rev-Dec2026.pdf  # Revised deck (Dec 2026)
-├── ai_fingerprinting/                              # Coming soon
+│   ├── cyphercon_demo.py                            # Live demo: break a Vigenère-encrypted WarGames quote
+│   ├── words.txt                                    # English word list for plaintext scoring
+│   ├── sample_output.txt                            # Reference output from a clean run
+│   ├── BreakingCiphers_CypherCon9.pdf               # CypherCon 9 slide deck (as presented)
+│   └── BreakingCiphers_CypherCon9_rev-Dec2026.pdf   # Revised deck (Dec 2026)
+├── ai_fingerprinting/                               # Coming soon
 └── README.md
 ```
 
@@ -98,7 +98,7 @@ The bridge from cipher analysis isn't the specific metrics; it's the mindset: me
 
 ## Background
 
-The cipher analysis pipeline mirrors the full implementation in the [Crypto](https://github.com/JamieGrunewald/Crypto) repository (CPEG 472 coursework). The demo script is self-contained for portability.
+The IoC analysis and word-list scoring build on CPEG 472 Project 1 in the [Crypto](https://github.com/JamieGrunewald/Crypto) repository. The chi-square column attack was written for this demo, which is self-contained for portability.
 
 ---
 
