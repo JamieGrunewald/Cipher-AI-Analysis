@@ -20,7 +20,9 @@ This repository applies statistical text analysis techniques across two domains:
 
 The cipher analysis module originated as a live demo for the CypherCon 9 talk **"Breaking Ciphers & Fingerprinting AI"** (Milwaukee, April 2026), based on graduate cryptography research at the University of Delaware (CPEG 472).
 
-📊 [Talk slides (PDF)](cipher_analysis/BreakingCiphers_CypherCon9.pdf)
+📊 [Talk slides (PDF)](cipher_analysis/BreakingCiphers_CypherCon9_rev-Dec2026.pdf) · [original as presented](cipher_analysis/BreakingCiphers_CypherCon9.pdf)
+
+*Revised Dec 2026: corrected scoring pseudocode and IoC figures.*
 
 ---
 
@@ -29,11 +31,12 @@ The cipher analysis module originated as a live demo for the CypherCon 9 talk **
 ```
 cipher-ai-analysis/
 ├── cipher_analysis/
-│   ├── cyphercon_demo.py               # Live demo: break a Vigenère-encrypted WarGames quote
-│   ├── words.txt                       # English word list for plaintext scoring
-│   ├── sample_output.txt               # Reference output from a clean run
-│   └── BreakingCiphers_CypherCon9.pdf  # CypherCon 9 slide deck
-├── ai_fingerprinting/                  # Coming soon
+│   ├── cyphercon_demo.py                           # Live demo: break a Vigenère-encrypted WarGames quote
+│   ├── words.txt                                   # English word list for plaintext scoring
+│   ├── sample_output.txt                           # Reference output from a clean run
+│   ├── BreakingCiphers_CypherCon9.pdf              # CypherCon 9 slide deck (as presented)
+│   └── BreakingCiphers_CypherCon9_rev-Dec2026.pdf  # Revised deck (Dec 2026)
+├── ai_fingerprinting/                              # Coming soon
 └── README.md
 ```
 
