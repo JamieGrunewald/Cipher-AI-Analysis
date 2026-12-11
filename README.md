@@ -20,6 +20,8 @@ This repository applies statistical text analysis techniques across two domains:
 
 The cipher analysis module originated as a live demo for the CypherCon 9 talk **"Breaking Ciphers & Fingerprinting AI"** (Milwaukee, April 2026), based on graduate cryptography research at the University of Delaware (CPEG 472).
 
+📊 [Talk slides (PDF)](cipher_analysis/BreakingCiphers_CypherCon9.pdf)
+
 ---
 
 ## Repository Structure
@@ -87,7 +89,7 @@ But LLMs do not sample from natural English — they sample from a learned appro
 - **Token-level patterns** — characteristic preferences at the subword level that do not match human writing distributions, particularly around punctuation, transition phrases, and hedge language.
 - **Perturbation response** — the most promising signal. Slightly perturb a passage and re-score it; LLM output shows a characteristic pull back toward high-probability tokens that human writing does not. This is the core idea behind DetectGPT.
 
-The bridge from cipher analysis is not the specific metrics, but it is  the mindset: measure structure, probe the system, follow the gradient signal. The tools change. The approach does not.
+The bridge from cipher analysis isn't the specific metrics; it's the mindset: measure structure, probe the system, follow the gradient signal. The tools change. The approach does not.
 
 ---
 
