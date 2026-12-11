@@ -75,7 +75,7 @@ The same statistical patterns that expose a repeating cipher key also expose aut
 
 ### Why This Is Hard (And Interesting)
 
-A fair question: if both humans and LLMs write in English, are not their statistical profiles nearly identical?
+A fair question: if both humans and LLMs write in English, aren't their statistical profiles nearly identical?
 
 Yes.  That is exactly what makes it interesting.
 
