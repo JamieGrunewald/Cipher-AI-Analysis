@@ -30,7 +30,7 @@ cipher-ai-analysis/
 │   ├── cyphercon_demo.py               # Live demo: break a Vigenère-encrypted WarGames quote
 │   ├── words.txt                       # English word list for plaintext scoring
 │   ├── sample_output.txt               # Reference output from a clean run
-│   └── BreakingCiphers_Cyphercon9.pdf  # CypherCon 9 slide deck
+│   └── BreakingCiphers_CypherCon9.pdf  # CypherCon 9 slide deck
 ├── ai_fingerprinting/                  # Coming soon
 └── README.md
 ```
