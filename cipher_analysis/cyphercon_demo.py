@@ -75,14 +75,20 @@ def _load_words():
             with open(path) as fh:
                 words = {w.strip().upper() for w in fh if w.strip()}
             return words
-    # Fallback — WarGames-specific vocabulary guaranteed to disambiguate CPETKS
+    # Fallback — generic high-frequency English words (no puzzle-specific vocabulary)
     return {
-        'GREETINGS','PROFESSOR','FALKEN','STRANGE','GAME','WINNING',
-        'MOVE','PLAY','CHESS','SHALL','WOULD','ABOUT','NICE','ONLY',
-        'HOW','THE','NOT','AND','ARE','YOU','LIKE','WOULD','SHALL',
+        'THE','AND','THAT','HAVE','FOR','NOT','WITH','YOU','THIS','BUT',
+        'HIS','FROM','THEY','SAY','HER','SHE','WILL','ONE','ALL','WOULD',
+        'THERE','THEIR','WHAT','ABOUT','WHICH','WHEN','MAKE','LIKE','TIME',
+        'JUST','KNOW','TAKE','PEOPLE','YEAR','GOOD','SOME','COULD','THEM',
+        'SEE','OTHER','THAN','THEN','NOW','LOOK','ONLY','COME','OVER','THINK',
+        'ALSO','BACK','AFTER','USE','TWO','HOW','OUR','WORK','FIRST','WELL',
+        'WAY','EVEN','NEW','WANT','BECAUSE','ANY','THESE','GIVE','DAY','MOST',
     }
 
-WORD_LIST = _load_words()
+MIN_WORD_LEN = 3   # 1- and 2-letter words (A, I, OF, TO) match almost anywhere — noise
+
+WORD_LIST = {w for w in _load_words() if len(w) >= MIN_WORD_LEN}
 
 # ── HELPERS ──────────────────────────────────────────────────────────────────
 
@@ -230,7 +236,9 @@ def main(auto_mode=False):
     title_card([
         'CYPHERCON 2026  —  LIVE DEMO',
         'Breaking Ciphers & Fingerprinting AI',
-        'Jamie Grunewald  |  github.com/JamieGrunewald/cipher-ai-analysis',
+        '',
+        'Jamie Grunewald',
+        'github.com/JamieGrunewald/cipher-ai-analysis',
     ])
     time.sleep(0.4)
 
@@ -355,7 +363,14 @@ def main(auto_mode=False):
     print()
 
     # Dramatic reconstruction
-    raw_key = "CPE1704TKS"
+    raw_key = "CPE1704TKS"   # Joshua's launch code, for the reveal only
+
+    # Verify the attack actually recovered Joshua's key. Vigenère keys are
+    # letters only, so the digits drop out: CPE1704TKS -> CPETKS.
+    assert clean(raw_key) == best_key_str, (
+        f"Attack recovered {best_key_str}, expected {clean(raw_key)}"
+    )
+
     for i, ch in enumerate(raw_key):
         print(f"\r  {raw_key[:i+1]}", end='', flush=True)
         time.sleep(0.12)
@@ -375,7 +390,7 @@ def main(auto_mode=False):
     # ── STEP 7: Plaintext ─────────────────────────────────────────────────
     header("STEP 7  —  RECOVERED PLAINTEXT")
     print()
-    final = vigenere_decrypt(CIPHERTEXT, raw_key)
+    final = vigenere_decrypt(CIPHERTEXT, best_key_str)   # the RECOVERED key
     slow_print("  " + final, delay=0.018)
     print()
     print()
