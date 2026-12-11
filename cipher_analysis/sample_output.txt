@@ -2,7 +2,9 @@
 ╔══════════════════════════════════════════════════════════════╗
 ║                 CYPHERCON 2026  —  LIVE DEMO                 ║
 ║             Breaking Ciphers & Fingerprinting AI             ║
-║Jamie Grunewald  |  github.com/JamieGrunewald/cipher-ai-analysis║
+║                                                              ║
+║                       Jamie Grunewald                        ║
+║         github.com/JamieGrunewald/cipher-ai-analysis         ║
 ╚══════════════════════════════════════════════════════════════╝
 
 ──────────────────────────────────────────────────────────────
@@ -70,7 +72,7 @@
 
   Chi-square can have near-ties on short columns.
   We rank the top chi-square alternatives for each column,
-  then score against words.txt — same as Proj_1_Vigenere_Breaker_FINAL.py.
+  then score against words.txt (common-word fitness, as in Proj_1).
 
   key=CPETKS  word_hits=21  → GREETINGSPROFESSORFALKENASTRAN...  ← BEST
   key=VPETKS  word_hits=13  → NREETIUGSPROMESSORMALKENHSTRAN...

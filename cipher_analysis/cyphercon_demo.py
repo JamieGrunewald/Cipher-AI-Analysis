@@ -1,31 +1,32 @@
 #!/usr/bin/env python3
 """
 cyphercon_demo.py
-====================
-CypherCon 2026 — Live Demo
+=================
+CypherCon 9 (2026) — Live Demo
 "Breaking Ciphers & Fingerprinting AI"
 Jamie Grunewald  |  github.com/JamieGrunewald/cipher-ai-analysis
 
-A long WarGames quote, encrypted with CPE1704TKS.
-We recover the key using IOC column sweep + chi-square frequency attack.
+Six WarGames quotes, encrypted with Joshua's launch code CPE1704TKS.
+We recover the key using an IOC column sweep + chi-square frequency attack,
+then word-list scoring to break near-ties. Step 6 asserts the recovered key
+matches CPE1704TKS (digits drop out of a Vigenère key -> CPETKS).
 
-Run:  python3 cyphercon_demo.py
-      python3 cyphercon_demo.py --auto
+Run:  python3 cyphercon_demo.py          (python on Windows)
+      python3 cyphercon_demo.py --auto   (timed pauses, no ENTER prompts)
 
 Repo alignment
 --------------
-This script mirrors the logic of the full Proj_1 pipeline:
+Builds on CPEG 472 Project 1 (github.com/JamieGrunewald/Crypto):
 
-  clean()            -  Stats_Gathering.py :: clean()
-  ioc()              -  Stats_Gathering.py :: index_of_coincidence()
-  chi_square()       -  Stats_Gathering.py :: chi_square()
-  best_caesar_shift()-  Proj_1_Vigenere_Breaker_FINAL.py :: best_caesar_shift()
-  vigenere_decrypt() -  Proj_1_Vigenere_Breaker_FINAL.py :: vigenere_decrypt()
-  _load_words()      -  Proj_1_Substitution_Breaker_FINAL.py :: words.txt scoring
-  _top_alt_keys()    -  Proj_1_Vigenere_Breaker_FINAL.py :: candidate ranking
+  ioc()          -  Stats_Gathering.py :: freq_analysis() (sum of p^2)
+                    Demo uses the exact form sum f(f-1) / n(n-1),
+                    more accurate on short Vigenère columns.
+  IOC sweep      -  Stats_Gathering.py :: key-length loop over ct[i::keylen]
+  word_hits()    -  Proj_1_Substitution_Breaker_FINAL.py :: fitness()
+                    (words.txt common-word scoring)
 
-It is intentionally self-contained (no imports from Proj_1) for portability,
-but every algorithm is consistent with the repo implementations.
+New for this demo: chi_square(), best_caesar_shift(), vigenere_decrypt(),
+and candidate ranking. Self-contained (no imports from Proj_1).
 """
 
 import argparse
@@ -63,7 +64,7 @@ def _load_words():
     Load English words from words.txt (same file used by the repo breaker scripts).
     Falls back to a minimal built-in set if the file is not found, so the demo
     still runs correctly when words.txt is not in the working directory.
-    Mirrors: Proj_1_Substitution_Breaker_FINAL.py dictionary scoring approach.
+    Same idea as Proj_1_Substitution_Breaker_FINAL.py :: fitness().
     """
     # Look for words.txt next to this script first, then cwd
     candidates = [
@@ -135,8 +136,8 @@ def vigenere_decrypt(ciphertext, key):
 def word_hits(text):
     """
     Score candidate plaintext by counting recognised English words.
-    Uses WORD_LIST loaded from words.txt — same source as
-    Proj_1_Substitution_Breaker_FINAL.py dictionary scoring.
+    Uses WORD_LIST loaded from words.txt — same idea as
+    Proj_1_Substitution_Breaker_FINAL.py :: fitness().
     """
     ct = clean(text)
     hits = 0
@@ -147,13 +148,12 @@ def word_hits(text):
 
 def _top_alt_keys(ct_clean, recovered_alpha, best_k, n_alts=5):
     """
-    Generate top candidate key strings by finding the best N chi-square
-    shifts per column, then testing all combinations of the top-2 for
-    each column.  Mirrors Proj_1_Vigenere_Breaker_FINAL.py candidate ranking
-    (IOC-ranked column attack with top-candidate enumeration).
+    Generate candidate keys by ranking chi-square shifts for col[0] and
+    swapping in the next-best letters, keeping the other columns fixed.
 
-    For the demo we fix N=2 per column and only vary col[0], which is where
-    the known C/E ambiguity lives — keeping output clean and pedagogically clear.
+    Simplification for the demo: only col[0] is varied, which is where the
+    C/E near-tie lives for this ciphertext. A general breaker would try the
+    top-N shifts for every column (planned improvement).
     """
     cols = [''.join(ct_clean[i::best_k]) for i in range(best_k)]
 
@@ -331,9 +331,9 @@ def main(auto_mode=False):
     print()
     print("  Chi-square can have near-ties on short columns.")
     print("  We rank the top chi-square alternatives for each column,")
-    print("  then score against words.txt — same as Proj_1_Vigenere_Breaker_FINAL.py.\n")
+    print("  then score against words.txt (common-word fitness, as in Proj_1).\n")
 
-    # Rank candidates using chi-square column scoring (mirrors Vigenere_Breaker)
+    # Rank candidates using chi-square column scoring
     candidates = _top_alt_keys(ct_clean, recovered_alpha, best_k, n_alts=6)
 
     best_plain, best_key_str, best_hits = '', '', -1
